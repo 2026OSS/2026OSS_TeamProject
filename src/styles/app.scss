@@ -1,3 +1,8 @@
+@use "./song";
+@use "./player";
+@use "./library";
+@use "./nav";
+
 * {
   margin: 0;
   padding: 0;
@@ -38,7 +43,3 @@ h4 {
   text-decoration: none;
 }
 
-@import "./song";
-@import "./player";
-@import "./library";
-@import "./nav";

@@ -27,8 +27,25 @@
   align-items: center;
   width: 30%;
   padding: 1rem;
+
   svg {
     cursor: pointer;
+  }
+
+  // 셔플 버튼 공통 스타일
+  .shuffle-active,
+  .shuffle-nonactive {
+    transition: color 0.2s ease;
+  }
+
+  // 셔플 ON
+  .shuffle-active {
+    color: #009238;
+  }
+
+  // 셔플 OFF
+  .shuffle-nonactive {
+    color: #9ca3af;
   }
 }
 
