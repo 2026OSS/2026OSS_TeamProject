@@ -5,6 +5,7 @@ import {
   faPause,
   faAngleLeft,
   faAngleRight,
+  faRandom,
 } from "@fortawesome/free-solid-svg-icons";
 //import { playAudio } from "../utils";
 
@@ -18,6 +19,8 @@ const Player = ({
   setSongs,
   songs,
   setSongInfo,
+  isShuffle,
+  setIsShuffle,
 }) => {
   const activeLibraryHandler = (nextPrev) => {
     const newSongs = songs.map((newSong) => {
@@ -60,8 +63,17 @@ const Player = ({
   const skipTrackHandler = async (direction) => {
     let currentIndex = songs.findIndex((song) => song.id === currentSong.id);
     if (direction === "skip-forward") {
-      await setCurrentSong(songs[(currentIndex + 1) % songs.length]);
-      activeLibraryHandler(songs[(currentIndex + 1) % songs.length]);
+      if (isShuffle) {
+        let randomSong = Math.floor(Math.random() * songs.length);
+        while (randomSong === currentIndex) {
+          randomSong = Math.floor(Math.random() * songs.length);
+        }
+        await setCurrentSong(songs[randomSong]);
+        activeLibraryHandler(songs[randomSong]);
+      } else {
+        await setCurrentSong(songs[(currentIndex + 1) % songs.length]);
+        activeLibraryHandler(songs[(currentIndex + 1) % songs.length]);
+      }
     }
     if (direction === "skip-back") {
       if ((currentIndex - 1) % songs.length === -1) {
@@ -119,6 +131,14 @@ const Player = ({
           className="skip-forward"
           size="2x"
           icon={faAngleRight}
+        />
+        <FontAwesomeIcon
+          onClick={() => setIsShuffle(!isShuffle)}
+          className={
+            isShuffle === true ? "shuffle-active" : "shuffle-nonactive"
+          }
+          size="2x"
+          icon={faRandom}
         />
       </div>
     </div>

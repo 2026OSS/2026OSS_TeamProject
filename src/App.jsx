@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Player from "./components/Player";
 import Song from "./components/Song";
 import "./styles/app.scss";
@@ -10,6 +10,7 @@ function App() {
   const [songs, setSongs] = useState(data());
   const [currentSong, setCurrentSong] = useState(songs[0]);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isShuffle, setIsShuffle] = useState(false);
   const audioRef = useRef(null);
   const [libraryStatus, setLibraryStatus] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -27,7 +28,7 @@ function App() {
     const roundedCurrent = Math.round(current);
     const roundedDuration = Math.round(duration);
     const animationPercentage = Math.round(
-      (roundedCurrent / roundedDuration) * 100
+      (roundedCurrent / roundedDuration) * 100,
     );
     setSongInfo({
       ...songInfo,
@@ -43,9 +44,34 @@ function App() {
   });
   const songEndHandler = async () => {
     let currentIndex = songs.findIndex((song) => song.id === currentSong.id);
-    await setCurrentSong(songs[(currentIndex + 1) % songs.length]);
-    if (isPlaying) audioRef.current.play();
+
+    let nextIndex;
+
+    if (isShuffle) {
+      nextIndex = Math.floor(Math.random() * songs.length);
+      while (nextIndex === currentIndex) {
+        nextIndex = Math.floor(Math.random() * songs.length);
+      }
+    } else {
+      nextIndex = (currentIndex + 1) % songs.length;
+    }
+    const nextSong = songs[nextIndex];
+
+    setCurrentSong(nextSong);
+
+    setSongs((prevSongs) =>
+      prevSongs.map((song) => ({
+        ...song,
+        active: song.id === nextSong.id,
+      })),
+    );
   };
+
+  useEffect(() => {
+    if (isPlaying && audioRef.current) {
+      audioRef.current.play().catch(console.error);
+    }
+  }, [currentSong, isPlaying]);
   return (
     <div className={`App ${libraryStatus ? "library-active" : ""}`}>
       <Nav libraryStatus={libraryStatus} setLibraryStatus={setLibraryStatus} />
@@ -72,6 +98,8 @@ function App() {
         setSongs={setSongs}
         songInfo={songInfo}
         setSongInfo={setSongInfo}
+        isShuffle={isShuffle}
+        setIsShuffle={setIsShuffle}
       />
       <audio
         onTimeUpdate={timeUpdateHandler}
