@@ -11,6 +11,7 @@ function App() {
   const [currentSong, setCurrentSong] = useState(songs[0]);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isShuffle, setIsShuffle] = useState(false);
+  const [isRepeat, setIsRepeat] = useState(false);
   const audioRef = useRef(null);
   const [libraryStatus, setLibraryStatus] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -46,8 +47,9 @@ function App() {
     let currentIndex = songs.findIndex((song) => song.id === currentSong.id);
 
     let nextIndex;
-
-    if (isShuffle) {
+    if(isRepeat){
+      nextIndex = currentIndex;
+    } else if (isShuffle) {
       nextIndex = Math.floor(Math.random() * songs.length);
       while (nextIndex === currentIndex) {
         nextIndex = Math.floor(Math.random() * songs.length);
@@ -100,6 +102,8 @@ function App() {
         setSongInfo={setSongInfo}
         isShuffle={isShuffle}
         setIsShuffle={setIsShuffle}
+        isRepeat={isRepeat}
+        setIsRepeat={setIsRepeat}
       />
       <audio
         onTimeUpdate={timeUpdateHandler}
