@@ -27,6 +27,22 @@
     background-color: rgb(223, 215, 255);
   }
 }
+.library-search {
+  display: block;
+  width: calc(100% - 4rem);
+  margin: 0 2rem 1rem 2rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: 0.5rem;
+  outline: none;
+  &:focus {
+    border-color: rgb(146, 199, 248);
+  }
+}
+.library-empty {
+  padding: 1rem 2rem;
+  color: rgb(120, 120, 120);
+}
 .song-description {
   padding-left: 1rem;
   h3 {

@@ -4,6 +4,9 @@ import LibrarySong from "./LibrarySong";
 const Library = ({
   songs,
   setCurrentSong,
+  filteredSongs,
+  searchQuery,
+  setSearchQuery,
   audioRef,
   isPlaying,
   setSongs,
@@ -12,8 +15,15 @@ const Library = ({
   return (
     <div className={`library ${libraryStatus ? "active-library" : ""} `}>
       <h2>Library</h2>
+      <input
+        className="library-search"
+        type="text"
+        placeholder="곡명 또는 아티스트 검색"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
       <div className="library-songs">
-        {songs.map((song) => (
+        {filteredSongs.map((song) => (
           <LibrarySong
             songs={songs}
             setSongs={setSongs}

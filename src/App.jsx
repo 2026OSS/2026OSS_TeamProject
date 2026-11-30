@@ -13,6 +13,15 @@ function App() {
   const [isShuffle, setIsShuffle] = useState(false);
   const audioRef = useRef(null);
   const [libraryStatus, setLibraryStatus] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const keyword = searchQuery.trim().toLowerCase();
+
+  const filteredSongs = songs.filter(
+    (song) =>
+      song.name.toLowerCase().includes(keyword) ||
+      song.artist.toLowerCase().includes(keyword),
+  );
   const timeUpdateHandler = (e) => {
     const current = e.target.currentTime;
     const duration = e.target.duration;
@@ -73,6 +82,10 @@ function App() {
         setCurrentSong={setCurrentSong}
         isPlaying={isPlaying}
         libraryStatus={libraryStatus}
+        //props 추가
+        filteredSongs={filteredSongs}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
       />
       <Song currentSong={currentSong} />
       <Player
