@@ -12,6 +12,8 @@ function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isShuffle, setIsShuffle] = useState(false);
   const audioRef = useRef(null);
+  const [volume, setVolume] = useState(1);
+  const [isMuted, setIsMuted] = useState(false);
   const [libraryStatus, setLibraryStatus] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -90,6 +92,10 @@ function App() {
       <Song currentSong={currentSong} />
       <Player
         audioRef={audioRef}
+        volume={volume}
+        setVolume={setVolume}
+        isMuted={isMuted}
+        setIsMuted={setIsMuted}
         isPlaying={isPlaying}
         setIsPlaying={setIsPlaying}
         currentSong={currentSong}

@@ -6,6 +6,8 @@ import {
   faAngleLeft,
   faAngleRight,
   faRandom,
+  faVolumeUp,
+  faVolumeMute,
 } from "@fortawesome/free-solid-svg-icons";
 //import { playAudio } from "../utils";
 
@@ -21,6 +23,10 @@ const Player = ({
   setSongInfo,
   isShuffle,
   setIsShuffle,
+  volume,
+  setVolume,
+  isMuted,
+  setIsMuted,
 }) => {
   const activeLibraryHandler = (nextPrev) => {
     const newSongs = songs.map((newSong) => {
@@ -88,6 +94,14 @@ const Player = ({
     //playAudio(isPlaying, audioRef);
   };
 
+  const volumeHandler = () => {};
+
+  const muteHandler = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+
+    audioRef.current.muted = nextMuted;
+  };
   const trackAnim = {
     transform: `translateX(${songInfo.animationPercentage}%)`,
   };
@@ -139,6 +153,13 @@ const Player = ({
           }
           size="2x"
           icon={faRandom}
+        />
+        <input type = "range"/>
+        <FontAwesomeIcon
+          onClick={() => muteHandler()}
+          className="volme"
+          size="2x"
+          icon={isMuted ? faVolumeMute : faVolumeUp}
         />
       </div>
     </div>
