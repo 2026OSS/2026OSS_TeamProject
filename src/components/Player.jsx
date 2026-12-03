@@ -8,7 +8,7 @@ import {
   faRandom,
   faVolumeUp,
   faVolumeMute,
-  faRedo,  
+  faRedo,
 } from "@fortawesome/free-solid-svg-icons";
 //import { playAudio } from "../utils";
 
@@ -94,15 +94,21 @@ const Player = ({
       }
     }
     if (isPlaying) audioRef.current.play();
-    //playAudio(isPlaying, audioRef);
   };
 
-  const volumeHandler = () => {};
+  const volumeHandler = (e) => {
+    const newVolume = Number(e.target.value);
+    // 1. setVolume을 사용해 volume State 변경
+    setVolume(newVolume);
+    setIsMuted(newVolume === 0);
+    // 2. audioRef.current.volume에 newVolume 적용
+    audioRef.current.volume = newVolume;
+    audioRef.current.muted = newVolume === 0;
+  };
 
   const muteHandler = () => {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
-
     audioRef.current.muted = nextMuted;
   };
   const trackAnim = {
@@ -163,13 +169,22 @@ const Player = ({
           size="2x"
           icon={faRandom}
         />
-        <input type = "range"/>
-        <FontAwesomeIcon
-          onClick={() => muteHandler()}
-          className="volme"
-          size="2x"
-          icon={isMuted ? faVolumeMute : faVolumeUp}
-        />
+        <div className="volume-control">
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={isMuted ? 0 : volume}
+            onChange={volumeHandler}
+          />
+          <FontAwesomeIcon
+            onClick={() => muteHandler()}
+            className="volme"
+            size="2x"
+            icon={isMuted ? faVolumeMute : faVolumeUp}
+          />
+        </div>
       </div>
     </div>
   );
