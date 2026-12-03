@@ -47,6 +47,16 @@
   .shuffle-nonactive {
     color: #9ca3af;
   }
+
+   // 셔플 ON
+  .Repeat-active {
+    color: #009238;
+  }
+
+  // 셔플 OFF
+  .Repeat-nonactive {
+    color: #9ca3af;
+  }
 }
 
 input[type="range"]:focus {

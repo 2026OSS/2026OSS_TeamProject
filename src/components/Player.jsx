@@ -8,6 +8,7 @@ import {
   faRandom,
   faVolumeUp,
   faVolumeMute,
+  faRedo,  
 } from "@fortawesome/free-solid-svg-icons";
 //import { playAudio } from "../utils";
 
@@ -27,6 +28,8 @@ const Player = ({
   setVolume,
   isMuted,
   setIsMuted,
+  isRepeat,
+  setIsRepeat,
 }) => {
   const activeLibraryHandler = (nextPrev) => {
     const newSongs = songs.map((newSong) => {
@@ -128,6 +131,12 @@ const Player = ({
         <p>{songInfo.duration ? getTime(songInfo.duration) : "0:00"}</p>
       </div>
       <div className="play-control">
+        <FontAwesomeIcon
+          onClick={() => setIsRepeat(!isRepeat)}
+          className={isRepeat === true ? "Repeat-active" : "Repeat-nonactive"}
+          size="2x"
+          icon={faRedo}
+        />
         <FontAwesomeIcon
           onClick={() => skipTrackHandler("skip-back")}
           className="skip-back"
