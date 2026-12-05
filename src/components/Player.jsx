@@ -10,7 +10,6 @@ import {
   faVolumeMute,
   faRedo,
 } from "@fortawesome/free-solid-svg-icons";
-//import { playAudio } from "../utils";
 
 const Player = ({
   currentSong,
@@ -70,6 +69,7 @@ const Player = ({
   };
 
   const skipTrackHandler = async (direction) => {
+    if (songs.length === 0) return;
     let currentIndex = songs.findIndex((song) => song.id === currentSong.id);
     if (direction === "skip-forward") {
       if (isShuffle) {
