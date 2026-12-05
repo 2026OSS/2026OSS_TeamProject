@@ -2,14 +2,27 @@ import React, { useRef, useState, useEffect } from "react";
 import Player from "./components/Player";
 import Song from "./components/Song";
 import "./styles/app.scss";
-import data from "./playlist";
 import Library from "./components/Library";
 import Nav from "./components/Nav";
 import axios from "axios";
 
+const LIBRARY_KEY = "music-library";
+
+const emptySong = {
+  id: "empty",
+  name: "곡을 검색해 보세요",
+  artist: "",
+  cover:
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='%23d9d9d9'/></svg>",
+  audio: "",
+  color: ["#47609D", "#E88774"],
+  active: false,
+};
+
 function App() {
-  const [songs, setSongs] = useState(data());
-  const [currentSong, setCurrentSong] = useState(songs[0]);
+  const [songs, setSongs] = useState([]);
+  const [currentSong, setCurrentSong] = useState(emptySong);
+  const [searchResults, setSearchResults] = useState([]);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isShuffle, setIsShuffle] = useState(false);
   const [isRepeat, setIsRepeat] = useState(false);
@@ -19,6 +32,22 @@ function App() {
   const [loading, setLoading] = useState(false); //loadingState
   const [error, setError] = useState(null); //errorState
   const requestRef = useRef(0);
+
+  const [myLibrary, setMyLibrary] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LIBRARY_KEY));
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [libraryTab, setLibraryTab] = useState("search"); // "search" | "mine"
+  const [queueSource, setQueueSource] = useState("search"); // 재생 목록의 출처
+
+  useEffect(() => {
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify(myLibrary));
+  }, [myLibrary]);
 
   const timeUpdateHandler = (e) => {
     const current = e.target.currentTime;
@@ -41,10 +70,11 @@ function App() {
     animationPercentage: 0,
   });
   const songEndHandler = async () => {
+    if (songs.length === 0) return;
     let currentIndex = songs.findIndex((song) => song.id === currentSong.id);
 
     let nextIndex;
-    if(isRepeat){
+    if (isRepeat) {
       nextIndex = currentIndex;
     } else if (isShuffle) {
       nextIndex = Math.floor(Math.random() * songs.length);
@@ -72,6 +102,45 @@ function App() {
     }
   }, [currentSong, isPlaying]);
 
+  // Create: 곡 추가 (같은 id는 중복 추가하지 않음)
+  const addToLibrary = (song) => {
+    setMyLibrary((prev) =>
+      prev.some((s) => s.id === song.id)
+        ? prev
+        : [
+            ...prev,
+            {
+              id: song.id,
+              name: song.name,
+              artist: song.artist,
+              cover: song.cover,
+              audio: song.audio,
+              color: song.color,
+              memo: "",
+            },
+          ],
+    );
+  };
+
+  // Update: 곡 메모 수정
+  const updateMemo = (id, memo) => {
+    setMyLibrary((prev) => prev.map((s) => (s.id === id ? { ...s, memo } : s)));
+  };
+
+  // Delete: 곡 삭제 (재생 목록이 내 라이브러리면 거기서도 제거, 마지막 1곡은 유지)
+  const removeFromLibrary = (id) => {
+    setMyLibrary((prev) => prev.filter((s) => s.id !== id));
+    if (queueSource === "mine") {
+      setSongs((prev) => (prev.length > 1 ? prev.filter((s) => s.id !== id) : prev));
+    }
+  };
+
+  // 곡을 선택하면 재생 목록(songs)과 그 출처를 함께 갱신
+  const setQueue = (list, source) => {
+    setSongs(list);
+    setQueueSource(source);
+  };
+
   const searchSongs = async (term) => {
     if (!term.trim()) return;
     const requestId = ++requestRef.current;
@@ -98,6 +167,8 @@ function App() {
         active: index === 0,
       }));
       setSongs(mapped);
+      setSearchResults(mapped);
+      setQueueSource("search");
       setCurrentSong(mapped[0]);
       setIsPlaying(false);
     } catch (err) {
@@ -115,6 +186,10 @@ function App() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
+  useEffect(() => {
+    searchSongs("K-pop");
+  }, []);
+
   return (
     <div className={`App ${libraryStatus ? "library-active" : ""}`}>
       <Nav libraryStatus={libraryStatus} setLibraryStatus={setLibraryStatus} />
@@ -129,6 +204,15 @@ function App() {
         setSearchQuery={setSearchQuery}
         loading={loading}
         error={error}
+        currentSong={currentSong}
+        searchResults={searchResults}
+        myLibrary={myLibrary}
+        libraryTab={libraryTab}
+        setLibraryTab={setLibraryTab}
+        addToLibrary={addToLibrary}
+        updateMemo={updateMemo}
+        removeFromLibrary={removeFromLibrary}
+        setQueue={setQueue}
       />
       <Song currentSong={currentSong} />
       <Player
@@ -154,9 +238,7 @@ function App() {
         onEnded={songEndHandler}
       ></audio>
       <h4 className="footer">
-        Made with ❤️️ by{" "}
         <a className="link" href="https://github.com/choubari/">
-          Choubari
         </a>
       </h4>
     </div>
