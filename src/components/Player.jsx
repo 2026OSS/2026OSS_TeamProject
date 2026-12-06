@@ -1,15 +1,14 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faPlay,
-  faPause,
-  faAngleLeft,
-  faAngleRight,
-  faRandom,
-  faVolumeUp,
-  faVolumeMute,
-  faRedo,
-} from "@fortawesome/free-solid-svg-icons";
+  Repeat2,
+  SkipBack,
+  CirclePlay,
+  CirclePause,
+  SkipForward,
+  Shuffle,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 
 const Player = ({
   currentSong,
@@ -136,53 +135,88 @@ const Player = ({
         </div>
         <p>{songInfo.duration ? getTime(songInfo.duration) : "0:00"}</p>
       </div>
+
       <div className="play-control">
-        <FontAwesomeIcon
+        {/* 반복 재생 */}
+        <button
+          type="button"
+          className={`control-btn ${isRepeat ? "Repeat-active" : "Repeat-nonactive"}`}
           onClick={() => setIsRepeat(!isRepeat)}
-          className={isRepeat === true ? "Repeat-active" : "Repeat-nonactive"}
-          size="2x"
-          icon={faRedo}
-        />
-        <FontAwesomeIcon
+          aria-label="반복 재생"
+          aria-pressed={isRepeat}
+        >
+          <Repeat2 size={21} strokeWidth={1.8} />
+        </button>
+
+        {/* 이전 곡 */}
+        <button
+          type="button"
+          className="control-btn"
           onClick={() => skipTrackHandler("skip-back")}
-          className="skip-back"
-          size="2x"
-          icon={faAngleLeft}
-        />
-        <FontAwesomeIcon
+          aria-label="이전 곡"
+        >
+          <SkipBack size={22} strokeWidth={1.8} />
+        </button>
+
+        {/* 재생 / 일시정지 */}
+        <button
+          type="button"
+          className="control-btn play-btn"
           onClick={playSongHandler}
-          className="play"
-          size="2x"
-          icon={isPlaying ? faPause : faPlay}
-        />
-        <FontAwesomeIcon
+          aria-label={isPlaying ? "일시정지" : "재생"}
+        >
+          {isPlaying ? (
+            <CirclePause size={32} strokeWidth={1.8} />
+          ) : (
+            <CirclePlay size={32} strokeWidth={1.8} />
+          )}
+        </button>
+
+        {/* 다음 곡 */}
+        <button
+          type="button"
+          className="control-btn"
           onClick={() => skipTrackHandler("skip-forward")}
-          className="skip-forward"
-          size="2x"
-          icon={faAngleRight}
-        />
-        <FontAwesomeIcon
+          aria-label="다음 곡"
+        >
+          <SkipForward size={22} strokeWidth={1.8} />
+        </button>
+
+        {/* 셔플 */}
+        <button
+          type="button"
+          className={`control-btn ${isShuffle ? "shuffle-active" : "shuffle-nonactive"}`}
           onClick={() => setIsShuffle(!isShuffle)}
-          className={
-            isShuffle === true ? "shuffle-active" : "shuffle-nonactive"
-          }
-          size="2x"
-          icon={faRandom}
-        />
+          aria-label="셔플"
+          aria-pressed={isShuffle}
+        >
+          <Shuffle size={21} strokeWidth={1.8} />
+        </button>
+
+        {/* 볼륨 */}
         <div className="volume-control">
+          <button
+            type="button"
+            className="control-btn volume-button"
+            onClick={muteHandler}
+            aria-label={isMuted ? "음소거 해제" : "음소거"}
+          >
+            {isMuted ? (
+              <VolumeX size={23} strokeWidth={1.8} />
+            ) : (
+              <Volume2 size={23} strokeWidth={1.8} />
+            )}
+          </button>
+
           <input
+            className="volume-slider"
             type="range"
             min={0}
             max={1}
             step={0.01}
             value={isMuted ? 0 : volume}
             onChange={volumeHandler}
-          />
-          <FontAwesomeIcon
-            onClick={() => muteHandler()}
-            className="volme"
-            size="2x"
-            icon={isMuted ? faVolumeMute : faVolumeUp}
+            aria-label="볼륨 조절"
           />
         </div>
       </div>
