@@ -81,3 +81,206 @@
     width: 100%;
   }
 }
+
+.library-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 2rem 1rem 2rem;
+  button {
+    flex: 1;
+    padding: 0.5rem 0.4rem;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 0.5rem;
+    background: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    &.tab-active {
+      background: rgb(146, 199, 248);
+      border-color: rgb(146, 199, 248);
+    }
+  }
+}
+
+.song-description {
+  flex: 1;
+  min-width: 0;
+}
+.library-add {
+  display: block;
+  width: calc(100% - 4rem);
+  margin: 0 2rem 1rem 2rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.song-memo {
+  font-size: 0.7rem;
+  color: rgb(90, 90, 90);
+  margin-top: 0.2rem;
+  word-break: break-all;
+}
+.memo-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+  input {
+    flex: 1 1 100%;
+    padding: 0.25rem 0.4rem;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 0.3rem;
+    font-size: 0.7rem;
+  }
+  button {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    cursor: pointer;
+  }
+}
+.song-actions {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  button {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    cursor: pointer;
+  }
+}
+
+
+/* =========================================
+   Playlist Header
+========================================= */
+
+.playlist-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 2rem 1rem 1.5rem 2rem;
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    font-size: 1.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  button {
+    padding: 0.4rem 0.5rem;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background: #f1f1f1;
+    }
+  }
+}
+
+/* =========================================
+   Playlist List
+========================================= */
+
+.playlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0 2rem;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  width: 100%;
+  padding: 0.9rem 0.8rem;
+
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  text-align: left;
+
+  transition: background 0.2s ease;
+
+  span {
+    color: #777;
+    font-size: 1.2rem;
+  }
+
+  strong {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    color: #888;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    background: #e8f2ff;
+  }
+}
+
+/* =========================================
+   Playlist Create / Rename Form
+========================================= */
+
+.playlist-form {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 2rem 1rem;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.4rem;
+  }
+
+  button {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 0.4rem;
+    background: white;
+    cursor: pointer;
+  }
+}
+
+// 제목 옆에서 이름을 수정할 때
+.playlist-header .playlist-form {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   Rename / Delete Buttons
+========================================= */
+
+.playlist-actions {
+  display: flex;
+  gap: 0.3rem;
+
+  button {
+    font-size: 0.7rem;
+    padding: 0.4rem;
+  }
+
+  button:last-child {
+    color: #c0392b;
+  }
+}
