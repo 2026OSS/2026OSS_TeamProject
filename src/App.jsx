@@ -131,21 +131,39 @@ function App() {
   });
   const songEndHandler = async () => {
     if (songs.length === 0) return;
+
+    // 한 곡 반복 ON 또는 재생 목록에 음악이 한 곡인 경우
+    if (isRepeat || songs.length === 1) {
+      if (audioRef.current) {
+        audioRef.current.currentTime = 0;
+        await audioRef.current.play().catch(console.error);
+      }
+      return;
+    }
+
+    // 미반복, 음악 재생 중인 상횡
     let currentIndex = songs.findIndex((song) => song.id === currentSong.id);
 
+    if (currentIndex === -1) {
+      currentIndex = 0;
+    }
+
     let nextIndex;
-    if (isRepeat) {
-      nextIndex = currentIndex;
-    } else if (isShuffle) {
+
+    if (isShuffle) {
       nextIndex = Math.floor(Math.random() * songs.length);
+
       while (nextIndex === currentIndex) {
         nextIndex = Math.floor(Math.random() * songs.length);
       }
     } else {
+      // 5. 일반 순차 재생
       nextIndex = (currentIndex + 1) % songs.length;
     }
+
     const nextSong = songs[nextIndex];
 
+    // 6. 다음 곡으로 변경
     setCurrentSong(nextSong);
 
     setSongs((prevSongs) =>
@@ -254,7 +272,7 @@ function App() {
     setQueueSource(source);
   };
 
-  const searchSongs = async (term) => {
+  const searchSongs = async (term, isInitialLoad = false) => {
     if (!term.trim()) return;
     const requestId = ++requestRef.current;
     setLoading(true);
@@ -279,11 +297,14 @@ function App() {
         color: ["#47609D", "#E88774"],
         active: index === 0,
       }));
-      setSongs(mapped);
       setSearchResults(mapped);
-      setQueueSource("search");
-      setCurrentSong(mapped[0]);
-      setIsPlaying(false);
+
+      if (isInitialLoad) {
+        setSongs(mapped);
+        setQueueSource("search");
+        setCurrentSong(mapped[0]);
+        setIsPlaying(false);
+      }
     } catch (err) {
       if (requestId !== requestRef.current) return;
       setError("검색 중 오류가 발생했습니다.");
@@ -300,7 +321,7 @@ function App() {
   }, [searchQuery]);
 
   useEffect(() => {
-    searchSongs("K-pop");
+    searchSongs("K-pop", true);
   }, []);
 
   // 플레이리스트 생성
