@@ -1,26 +1,46 @@
-nav {
+
+.site-nav {
+  width: 100%;
   min-height: 10vh;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  button {
-    background: transparent;
-    border: none;
+  padding: 1rem 3rem;
+
+  .nav-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .library-toggle {
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.5rem;
     cursor: pointer;
-    border: 2px solid rgb(65, 65, 65);
-    padding: 0.5rem;
-    transition: all 0.3s ease;
-    &:hover {
-      background: rgb(65, 65, 65);
-      color: white;
-    }
+    transition: 0.2s ease;
   }
 }
 
-@media screen and (max-width: 768px) {
-  nav {
-    button {
-      z-index: 10;
+/* 모바일 화면 */
+@media screen and (max-width: 767px) {
+  .site-nav {
+    height: 64px;
+    min-height: 64px;
+    padding: 0 1rem;
+
+    // Library보다 위에 표시
+    position: relative;
+    z-index: 20;
+    background: white;
+
+    .nav-title {
+      font-size: 1.2rem;
+    }
+
+    .library-toggle {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+
+      justify-content: center;
+      flex-shrink: 0;
     }
   }
 }

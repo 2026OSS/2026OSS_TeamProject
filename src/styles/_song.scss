@@ -22,3 +22,17 @@
     }
   }
 }
+
+
+/* 모바일 가수 이름 가운데 정렬 */
+@media screen and (max-width: 767px) {
+  .song-container {
+    h3 {
+      width: 100%;
+      text-align: center;
+      padding: 0 1rem;
+      overflow-wrap: break-word;
+    }
+  }
+}
+

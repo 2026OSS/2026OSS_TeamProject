@@ -43,3 +43,9 @@ h4 {
   text-decoration: none;
 }
 
+/* 모바일에서는 Library가 열려도 App을 이동시키지 않음 */
+@media screen and (max-width: 767px) {
+  .App.library-active {
+    margin-left: 0;
+  }
+}
