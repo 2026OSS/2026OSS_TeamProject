@@ -284,3 +284,20 @@
     color: #c0392b;
   }
 }
+
+/* 모바일 Library */
+@media screen and (max-width: 767px) {
+  .library {
+    top: 64px;
+    width: 100%;
+
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
+
+    overflow-y: auto;
+  }
+
+  .library .playlist-header {
+    padding: 1rem;
+  }
+}
