@@ -69,6 +69,18 @@ const Player = ({
 
   const skipTrackHandler = async (direction) => {
     if (songs.length === 0) return;
+    if (songs.length === 1) {
+      // 현재 요소가 존재하는지 확인
+      if (audioRef.current) {
+        // 현재 위치 0초로 이동
+        audioRef.current.currentTime = 0;
+        if (isPlaying) {
+          // 재생 상태를 유지
+          audioRef.current.play().catch(console.error);
+        }
+      }
+      return;
+    }
     let currentIndex = songs.findIndex((song) => song.id === currentSong.id);
     if (direction === "skip-forward") {
       if (isShuffle) {
