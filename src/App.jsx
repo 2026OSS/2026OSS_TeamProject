@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import Player from "./components/Player";
 import Song from "./components/Song";
+import "bootstrap/dist/css/bootstrap.min.css";
 import "./styles/app.scss";
 import Library from "./components/Library";
 import Nav from "./components/Nav";
