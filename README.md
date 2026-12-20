@@ -40,7 +40,7 @@ iTunes Search API
 
 ## 설치 및 실행 방법
 사전
-- Node.js alc npm
+- Node.js 및 npm 설치
 
 실행
 1. Repository 복제
