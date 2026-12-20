@@ -20,8 +20,9 @@ const Nav = ({ libraryStatus, setLibraryStatus }) => {
         aria-label={libraryStatus ? "라이브러리 닫기" : "라이브러리 열기"}
         aria-expanded={libraryStatus}
       >
-        <span className="d-none d-sm-inline">Library</span>
-        <FontAwesomeIcon icon={libraryStatus ? faTimes : faMusic} />{" "}
+        {!libraryStatus && <span className="d-none d-xl-inline">Library</span>}
+
+        <FontAwesomeIcon icon={libraryStatus ? faTimes : faMusic} />
       </button>
     </nav>
   );
